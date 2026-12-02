@@ -1,0 +1,39 @@
+#include <algorithm>
+#include <numeric>
+
+class Solution {
+private:
+    long long lcm(long long x, long long y) {
+        if (x == 0 || y == 0) return 0;
+        return (x / std::gcd(x, y)) * y;
+    }
+
+    long long countUgly(long long x, long long a, long long b, long long c,
+                        long long ab, long long bc, long long ac, long long abc) {
+        return (x / a) + (x / b) + (x / c)
+             - (x / ab) - (x / bc) - (x / ac)
+             + (x / abc);
+    }
+
+public:
+    int nthUglyNumber(int n, int a, int b, int c) {
+        long long low = 1;
+        long long high = 2000000000LL;
+
+        long long ab = lcm(a, b);
+        long long bc = lcm(b, c);
+        long long ac = lcm(a, c);
+        long long abc = lcm(ab, c);
+
+        while (low < high) {
+            long long mid = low + (high - low) / 2;
+            if (countUgly(mid, a, b, c, ab, bc, ac, abc) >= n) {
+                high = mid;
+            } else {
+                low = mid + 1;
+            }
+        }
+
+        return static_cast<int>(low);
+    }
+};
